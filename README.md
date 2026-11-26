@@ -35,20 +35,20 @@ new SwingWorker<Void, Void>() {
 
 ## Screenshot
 
-1. *Halaman Awal*
+1. **Halaman Awal**
 ![alt text](image.png)
 
-2. *Menu Admin*
+2. **Menu Admin**
 ![alt text](image-1.png)
 
-3. *Tambah Barang*
+3. **Tambah Barang**
 ![alt text](image-2.png)
 
-4. *Halaman Pelanggan*
+4. **Halaman Pelanggan**
 ![alt text](image-3.png)
 
-5. *Checkout Barang*
+5. **Checkout Barang**
 ![alt text](image-4.png)
 
-6. *Database*
+6. **Database**
 ![alt text](image-5.png)
