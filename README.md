@@ -1,19 +1,25 @@
 # Toko Kopi - Java Thread & Database
 
 ## Deskripsi
+
 - **Admin**: menambah dan melihat daftar menu kopi.
 - **Pelanggan**: melihat daftar menu kopi secara *real-time* (auto-sync) dan melakukan checkout.
 
 ## Penjelasan Kode
+
 - `Koneksi.java`: membuat koneksi ke database `toko_kopi` menggunakan driver MySQL Connector/J.
 - `Barang.java`: kelas model/entitas menu kopi (`id`, `nama`, `harga`, `stok`).
 - `BarangDAO.java`: berisi `getAllBarang`, `tambahBarang`, dan `beliBarang` memakai `PreparedStatement` dan `ResultSet`. Method `beliBarang` memakai transaction (`commit` dan `rollback`) serta keyword `synchronized` untuk menjaga keamanan data saat diakses bersamaan.
 - `AutoRefreshThread.java`: *background thread* (`Runnable`) yang memperbarui tampilan katalog pelanggan secara berkala setiap 3 detik menggunakan `SwingUtilities.invokeLater(...)`.
 - `HalamanAdmin.java` dan `HalamanPelanggan.java`: tampilan GUI Java Swing. Proses database dijalankan di *thread* terpisah (`SwingWorker` & `Thread`) supaya GUI tidak *hang*.
 
+### Alur Proses Thread
+
 1. Saat tombol diklik atau data dimuat, label status diperbarui (misalnya `"Status: Menyimpan ke database..."` atau `"Memproses transaksi..."`).
 2. Proses database dijalankan di *background thread* (`doInBackground()` / `new Thread(...)`).
 3. Setelah selesai, pembaruan UI dilakukan di Event Dispatch Thread (`done()` / `SwingUtilities.invokeLater(...)`) untuk mengubah label hasil dan memperbarui tabel.
+
+Contoh implementasi:
 
 ```java
 new SwingWorker<Void, Void>() {
@@ -35,20 +41,26 @@ new SwingWorker<Void, Void>() {
 
 ## Screenshot
 
-1. **Halaman Awal**
-![alt text](image.png)
+### 1. Halaman Awal
 
-2. **Menu Admin**
-![alt text](image-1.png)
+![Halaman Awal](image.png)
 
-3. **Tambah Barang**
-![alt text](image-2.png)
+### 2. Menu Admin
 
-4. **Halaman Pelanggan**
-![alt text](image-3.png)
+![Menu Admin](image-1.png)
 
-5. **Checkout Barang**
-![alt text](image-4.png)
+### 3. Tambah Barang
 
-6. **Database**
-![alt text](image-5.png)
+![Tambah Barang](image-2.png)
+
+### 4. Halaman Pelanggan
+
+![Halaman Pelanggan](image-3.png)
+
+### 5. Checkout Barang
+
+![Checkout Barang](image-4.png)
+
+### 6. Database
+
+![Database](image-5.png)
